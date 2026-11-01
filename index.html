@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>디자인파운데이션 II 레퍼런스</title>
+<style>
+:root{--ink:#141412;--soft:#4e4d47;--line:#e2e1da;--bg:#faf9f6;--accent:#c4552e;
+ --sans:'Helvetica Neue',Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+ display:flex;flex-direction:column;overflow:hidden}
+#nav{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+ padding:14px 20px;padding-top:calc(14px + env(safe-area-inset-top,0px));
+ border-bottom:1px solid var(--line);background:var(--bg)}
+#nav button{font-family:inherit;font-size:15px;font-weight:600;letter-spacing:.01em;
+ padding:9px 18px;border-radius:99px;white-space:nowrap;cursor:pointer;
+ color:var(--soft);background:transparent;border:1px solid var(--line);transition:.18s}
+#nav button:hover{color:var(--ink);border-color:var(--ink)}
+#nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#nav .mark{margin-left:auto;font-size:13.5px;font-weight:500;color:var(--soft);letter-spacing:.01em}
+#stage{flex:1 1 auto;position:relative;min-height:0}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
+#stage iframe.on{display:block}
+#load{position:absolute;inset:0;display:none;place-items:center;font-size:14px;color:var(--soft);letter-spacing:.04em}
+#load.on{display:grid}
+@media(max-width:720px){
+ #nav{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));gap:6px}
+ #nav button{font-size:13.5px;padding:8px 14px}
+ #nav .mark{flex-basis:100%;margin:6px 0 0;font-size:12.5px}}
+</style>
+<nav id="nav" aria-label="자료 전환">
+<button type="button" data-k="color" class="on">Palette Index</button>
+<button type="button" data-k="material">Material Board</button>
+<button type="button" data-k="mood">Mood Board</button>
+<span class="mark">디자인파운데이션 II · 2026-2학기</span>
+</nav>
+<div id="stage"><div id="load">불러오는 중…</div></div>
+<script>
+(function(){
+  var stage = document.getElementById('stage'),
+      load  = document.getElementById('load'),
+      btns  = [].slice.call(document.querySelectorAll('#nav button')),
+      made  = {};
+  function show(k){
+    btns.forEach(function(b){ b.classList.toggle('on', b.dataset.k === k); });
+    Object.keys(made).forEach(function(n){ made[n].classList.toggle('on', n === k); });
+    if(made[k]) return;
+    load.classList.add('on');
+    var f = document.createElement('iframe');
+    f.title = k;
+    f.src = k + '.html';
+    f.addEventListener('load', function(){ load.classList.remove('on'); });
+    f.className = 'on';
+    stage.appendChild(f);
+    made[k] = f;
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.k); }); });
+  show('color');
+})();
+</script>
+
+</body></html>

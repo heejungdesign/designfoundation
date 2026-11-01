@@ -1,0 +1,237 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+
+<style>
+:root{--ink:#141412;--soft:#4e4d47;--faint:#61605a;--line:#e2e1da;--bg:#faf9f6;--card:#ffffff;--accent:#c4552e;
+--sans:'Helvetica Neue',Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+--serif:'Bodoni MT','Didot','Playfair Display',Georgia,'Times New Roman',serif;
+--mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,'D2Coding',monospace}
+body[data-g="dark"]{--ink:#f2f1ec;--soft:#adaca6;--faint:#9e9d97;--line:#2c2c30;--bg:#111113;--card:#191919;--accent:#e07a52}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;transition:background .35s,color .35s;word-break:keep-all;overflow-wrap:break-word}
+p,h1,h2,h3,.cname,.hko,.psub,.note{text-wrap:pretty}
+.wrap{max-width:1560px;margin:0 auto;padding:80px 48px 120px}
+.mono{font-family:var(--mono)}
+header{margin-bottom:0}
+h1{font-family:var(--serif);font-size:64px;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h1 i{font-style:italic;color:var(--accent)}
+.sub{margin-top:20px;color:var(--soft);font-size:15px;letter-spacing:.03em}
+.note{margin-top:12px;font-size:14.5px;line-height:1.72;color:var(--soft);max-width:1100px}
+
+.heroes{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;margin:38px 0 0}
+.hero{display:grid;grid-template-columns:200px minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card);cursor:pointer;transition:.18s;text-align:left}
+.hero:hover{border-color:var(--faint);box-shadow:0 10px 28px rgba(20,20,18,.09);transform:translateY(-2px)}
+.hswatch{background:var(--c);min-height:200px}
+.hinfo{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.hbrand{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+.hinfo h2{font-family:var(--serif);font-size:31px;font-weight:400;letter-spacing:-.01em;line-height:1.1}
+.hko{font-size:15.5px;color:var(--soft);margin-top:4px}
+.hhex{font-size:15px;font-weight:600;margin-top:12px;letter-spacing:.02em}
+.hcode{font-size:13.5px;font-weight:500;color:var(--faint);letter-spacing:.04em;margin-top:3px}
+
+.tools{position:sticky;top:0;z-index:40;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:38px 0 0;padding:22px 0 20px;transition:background .35s}
+#q{flex:0 0 232px;font-size:14px;letter-spacing:.03em;padding:11px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);outline:none;font-family:inherit;transition:border-color .2s}
+#q::placeholder{color:var(--faint)}
+#q:focus{border-color:var(--faint)}
+.fgroup{flex:0 1 auto;min-width:0;display:flex;align-items:baseline;gap:2px;padding:4px 6px 4px 16px;border:1px solid var(--line);border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.fgroup::-webkit-scrollbar{display:none}
+.glabel{font-size:14px;font-weight:500;letter-spacing:.04em;color:var(--soft);margin-right:8px}
+.chip{flex:0 0 auto;font-size:14.5px;font-weight:500;letter-spacing:.02em;padding:7px 11px;border-radius:999px;border:0;background:transparent;color:var(--soft);cursor:pointer;white-space:nowrap;transition:color .2s,background .2s;font-family:inherit}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg)}
+.chip i{font-style:normal;font-weight:600;color:var(--faint);margin-left:6px;font-size:13.5px}
+.chip.on i{color:var(--bg);opacity:.55}
+#ground{flex:0 0 auto;font-size:13.5px;font-weight:500;letter-spacing:.03em;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;font-family:inherit;transition:color .2s,border-color .2s}
+#ground:hover{color:var(--ink);border-color:var(--faint)}
+.count{margin-left:auto;font-family:var(--mono);font-size:14px;font-weight:600;color:var(--faint);letter-spacing:.07em;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.pal{padding:30px 0 6px;border-top:1px solid var(--line)}
+.pal.hide{display:none}
+.phead{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;margin:0 0 26px}
+.pbrand{font-size:14.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;min-width:88px}
+.phead h3{font-family:var(--serif);font-size:27px;font-weight:400;line-height:1;letter-spacing:.01em;margin:0}
+.psub{font-size:15.5px;font-weight:500;color:var(--soft)}
+.pn{font-size:14px;font-weight:600;color:var(--faint);letter-spacing:.04em}
+.copyall{margin-left:auto;font-size:14px;font-weight:500;letter-spacing:.02em;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;font-family:inherit;transition:color .2s,border-color .2s}
+.copyall:hover{color:var(--accent);border-color:var(--accent)}
+
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:22px}
+.chip-c{display:block;text-align:left;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;color:inherit}
+.chip-c.hide{display:none}
+.sw{display:block;height:138px;border-radius:6px;border:1px solid rgba(20,20,18,.12);transition:transform .25s,box-shadow .25s}
+body[data-g="dark"] .sw{border-color:rgba(255,255,255,.12)}
+.chip-c:hover .sw{transform:translateY(-2px);box-shadow:0 10px 28px rgba(20,20,18,.14)}
+.chip-c.copied .sw{outline:2px solid var(--accent);outline-offset:2px}
+.cname{display:block;font-size:15px;font-weight:500;line-height:1.4;margin-top:11px;letter-spacing:-.005em}
+.ccode{display:block;font-size:13px;color:var(--faint);letter-spacing:.04em;margin-top:3px}
+.chex{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-top:5px;letter-spacing:.02em}
+.chip-c:hover .chex{color:var(--accent)}
+
+.empty{padding:80px 0;text-align:center;color:var(--soft);font-size:15.5px}
+footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);font-size:13px;color:var(--faint);line-height:1.9}
+#toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,18px);background:var(--ink);color:var(--bg);font-size:14px;letter-spacing:.03em;padding:11px 20px;border-radius:99px;opacity:0;transition:.22s;pointer-events:none;z-index:120}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){.wrap{padding:44px 20px 80px}h1{font-size:38px}.hero{grid-template-columns:1fr}.hswatch{min-height:150px}
+ .heroes{gap:12px;margin-top:24px}.chips{grid-template-columns:repeat(2,1fr);gap:12px}
+ .sw{height:104px}.cname{font-size:14.5px;margin-top:9px}
+ .tools{margin-top:24px;padding:14px 0 12px;gap:10px}
+ #q{flex:1 1 100%}.fgroup{flex:1 1 100%;padding:4px 6px 4px 12px}}
+
+/* ── 자료 전환 내비 ─────────────────── */
+.topnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+ padding:0 0 18px;margin:0 0 32px;border-bottom:1px solid var(--line)}
+.topnav a,.topnav .on{font-family:inherit;font-size:15.5px;font-weight:600;letter-spacing:.01em;
+ text-decoration:none;padding:9px 18px;border-radius:99px;transition:.18s;white-space:nowrap}
+.topnav a{color:var(--soft);border:1px solid var(--line)}
+.topnav a:hover{color:var(--ink);border-color:var(--ink)}
+.topnav .on{background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.topnav .mark{margin-left:auto;font-size:14px;font-weight:500;color:var(--soft);letter-spacing:.01em;padding:0}
+@media(max-width:720px){.topnav{gap:6px;margin-bottom:22px}
+ .topnav a,.topnav .on{font-size:14px;padding:8px 14px}
+ .topnav .mark{flex-basis:100%;margin:6px 0 0;font-size:13px}}
+/* ── 수업 표기 + 이용 조건 (마감재 보드와 동일 규격) ── */
+.topbar{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:18px 32px;margin:0 0 28px}
+.course{margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.26;color:var(--ink)}
+.course em{font-style:normal;color:var(--accent)}
+.course span{display:block;margin-top:7px;font-size:15px;font-weight:400;letter-spacing:.01em;color:var(--soft)}
+.useflag{flex:none;margin:5px 0 0;padding:10px 15px;text-align:right;font-size:13px;font-weight:500;
+ line-height:1.5;letter-spacing:.01em;color:var(--accent);border:1px solid var(--line);border-radius:2px;
+ border-color:color-mix(in srgb,var(--accent) 40%,transparent);
+ background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.useflag b{display:block;margin-bottom:5px;padding-bottom:5px;font-size:11.5px;font-weight:700;letter-spacing:.09em;
+ border-bottom:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.notice{margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}
+.notice h2{margin:0 0 16px;font-family:var(--sans);font-size:15.5px;font-weight:600;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--accent)}
+.notice p{margin:0 0 12px;font-family:var(--sans);font-size:15.5px;line-height:1.85;letter-spacing:0;color:var(--soft)}
+.notice p.cright{margin:20px 0 0;font-size:14.5px;font-weight:500;letter-spacing:.01em}
+.foot{margin-top:30px;padding-top:26px;border-top:1px solid var(--line);
+ display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.foot span{font-family:var(--sans);font-size:14.5px;font-weight:500;letter-spacing:.01em;color:var(--soft)}
+.footbtn{font-family:var(--sans);font-size:14.5px;font-weight:600;letter-spacing:.01em;
+ text-decoration:none;padding:9px 18px;border-radius:99px;white-space:nowrap;
+ color:var(--soft);border:1px solid var(--line);transition:.18s}
+.footbtn:hover{color:var(--ink);border-color:var(--ink)}
+@media(max-width:720px){.course{font-size:22px}.useflag{text-align:left;margin-top:0}}
+</style>
+<div class="wrap">
+
+  <div class="topbar">
+    <p class="course">디자인파운데이션 II <em>2026-2학기</em>
+      <span>경희대학교 주거환경학과 · 컬러 레퍼런스</span></p>
+    <p class="useflag"><b>수업 전용 자료</b>수강생 외 배포·공유 금지</p>
+  </div>
+
+<header><h1>2026 Color Trend<br><i>Palette Index</i></h1><p class="sub">90 Swatches · 83 Unique Colors · 13 Palettes · PANTONE · NCS · COLORO</p><p class="note">컬러명과 HEX는 Pantone / NCS / Coloro가 공개한 값입니다. HEX는 sRGB IEC61966-2.1 기준 참고값이며, 실제 인쇄·도장 시에는 각 기관의 실물 컬러북을 기준으로 확인하세요.</p></header>
+<div class="heroes"><article class="hero" data-hex="#F0EEE9" style="--c:#F0EEE9;--on:#141412"><div class="hswatch"></div><div class="hinfo"><p class="hbrand">PANTONE · Color of the Year 2026</p><h2>Cloud Dancer</h2><p class="hko">클라우드 댄서</p><p class="hhex mono">#F0EEE9</p><p class="hcode">11-4201 TCX</p></div></article><article class="hero" data-hex="#306262" style="--c:#306262;--on:#ffffff"><div class="hswatch"></div><div class="hinfo"><p class="hbrand">COLORO · Color of the Year 2026</p><h2>Transformative Teal</h2><p class="hko">트랜스포머티브 틸</p><p class="hhex mono">#306262</p><p class="hcode">052-37-14</p></div></article></div>
+<div class="tools"><input id="q" type="search" placeholder="검색 — 컬러명 · HEX · 팔레트" autocomplete="off"><div class="fgroup"><span class="glabel">브랜드</span><button class="chip on" data-fb="">전체<i>90</i></button><button class="chip" data-fb="PANTONE">PANTONE<i>56</i></button><button class="chip" data-fb="NCS">NCS<i>24</i></button><button class="chip" data-fb="COLORO">COLORO<i>10</i></button></div><button id="ground">배경 어둡게</button><span class="count" id="count">90 / 90 colors</span></div>
+<main id="list"><section class="pal" data-b="PANTONE" data-q="pantone powdered pastel 파우더리 파스텔"><div class="phead"><span class="pbrand">PANTONE</span><h3>POWDERED PASTEL</h3><span class="psub">파우더리 파스텔</span><span class="pn">8 colors</span><button class="copyall" data-all="#F5EBC8 #D5D5D8 #EBD8DB #F0EEE9 #D3E4F1 #F0D8CC #CAD3C1 #DBD2DB">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#F5EBC8" data-q="lemon icing #f5ebc8 pantone powdered pastel"><span class="sw" style="background:#F5EBC8"></span><span class="cname">Lemon Icing</span><span class="ccode">11-0515 TCX</span><span class="chex mono">#F5EBC8</span></button><button class="chip-c" data-hex="#D5D5D8" data-q="nimbus cloud #d5d5d8 pantone powdered pastel"><span class="sw" style="background:#D5D5D8"></span><span class="cname">Nimbus Cloud</span><span class="ccode">13-4108 TCX</span><span class="chex mono">#D5D5D8</span></button><button class="chip-c" data-hex="#EBD8DB" data-q="raindrops on roses #ebd8db pantone powdered pastel"><span class="sw" style="background:#EBD8DB"></span><span class="cname">Raindrops on Roses</span><span class="ccode">11-1400 TCX</span><span class="chex mono">#EBD8DB</span></button><button class="chip-c" data-hex="#F0EEE9" data-q="cloud dancer #f0eee9 pantone powdered pastel"><span class="sw" style="background:#F0EEE9"></span><span class="cname">Cloud Dancer</span><span class="ccode">11-4201 TCX</span><span class="chex mono">#F0EEE9</span></button><button class="chip-c" data-hex="#D3E4F1" data-q="ice melt #d3e4f1 pantone powdered pastel"><span class="sw" style="background:#D3E4F1"></span><span class="cname">Ice Melt</span><span class="ccode">13-4306 TCX</span><span class="chex mono">#D3E4F1</span></button><button class="chip-c" data-hex="#F0D8CC" data-q="peach dust #f0d8cc pantone powdered pastel"><span class="sw" style="background:#F0D8CC"></span><span class="cname">Peach Dust</span><span class="ccode">12-1107 TCX</span><span class="chex mono">#F0D8CC</span></button><button class="chip-c" data-hex="#CAD3C1" data-q="almost aqua #cad3c1 pantone powdered pastel"><span class="sw" style="background:#CAD3C1"></span><span class="cname">Almost Aqua</span><span class="ccode">13-6006 TCX</span><span class="chex mono">#CAD3C1</span></button><button class="chip-c" data-hex="#DBD2DB" data-q="orchid tint #dbd2db pantone powdered pastel"><span class="sw" style="background:#DBD2DB"></span><span class="cname">Orchid Tint</span><span class="ccode">13-3802 TCX</span><span class="chex mono">#DBD2DB</span></button></div></section><section class="pal" data-b="PANTONE" data-q="pantone take a break 테이크 어 브레이크"><div class="phead"><span class="pbrand">PANTONE</span><h3>TAKE A BREAK</h3><span class="psub">테이크 어 브레이크</span><span class="pn">8 colors</span><button class="copyall" data-all="#B18F6A #D69D30 #876D58 #EE6D8A #999B85 #FFA266 #F0EEE9 #C37C54">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#B18F6A" data-q="iced coffee #b18f6a pantone take a break"><span class="sw" style="background:#B18F6A"></span><span class="cname">Iced Coffee</span><span class="ccode">15-1040 TCX</span><span class="chex mono">#B18F6A</span></button><button class="chip-c" data-hex="#D69D30" data-q="mango mojito #d69d30 pantone take a break"><span class="sw" style="background:#D69D30"></span><span class="cname">Mango Mojito</span><span class="ccode">15-0960 TCX</span><span class="chex mono">#D69D30</span></button><button class="chip-c" data-hex="#876D58" data-q="cocoa crème #876d58 pantone take a break"><span class="sw" style="background:#876D58"></span><span class="cname">Cocoa Crème</span><span class="ccode">18-1020 TCX</span><span class="chex mono">#876D58</span></button><button class="chip-c" data-hex="#EE6D8A" data-q="pink lemonade #ee6d8a pantone take a break"><span class="sw" style="background:#EE6D8A"></span><span class="cname">Pink Lemonade</span><span class="ccode">16-1735 TCX</span><span class="chex mono">#EE6D8A</span></button><button class="chip-c" data-hex="#999B85" data-q="tea #999b85 pantone take a break"><span class="sw" style="background:#999B85"></span><span class="cname">Tea</span><span class="ccode">16-0213 TCX</span><span class="chex mono">#999B85</span></button><button class="chip-c" data-hex="#FFA266" data-q="papaya #ffa266 pantone take a break"><span class="sw" style="background:#FFA266"></span><span class="cname">Papaya</span><span class="ccode">15-1243 TCX</span><span class="chex mono">#FFA266</span></button><button class="chip-c" data-hex="#F0EEE9" data-q="cloud dancer #f0eee9 pantone take a break"><span class="sw" style="background:#F0EEE9"></span><span class="cname">Cloud Dancer</span><span class="ccode">11-4201 TCX</span><span class="chex mono">#F0EEE9</span></button><button class="chip-c" data-hex="#C37C54" data-q="caramel #c37c54 pantone take a break"><span class="sw" style="background:#C37C54"></span><span class="cname">Caramel</span><span class="ccode">16-1439 TCX</span><span class="chex mono">#C37C54</span></button></div></section><section class="pal" data-b="PANTONE" data-q="pantone atmospheric 애트머스페릭"><div class="phead"><span class="pbrand">PANTONE</span><h3>ATMOSPHERIC</h3><span class="psub">애트머스페릭</span><span class="pn">8 colors</span><button class="copyall" data-all="#B7D1EA #F0EEE9 #6DA9D2 #AAAAC4 #A5B2AA #497AB7 #5CC6C3 #E3CC81">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#B7D1EA" data-q="nantucket breeze #b7d1ea pantone atmospheric"><span class="sw" style="background:#B7D1EA"></span><span class="cname">Nantucket Breeze</span><span class="ccode">14-4005 TCX</span><span class="chex mono">#B7D1EA</span></button><button class="chip-c" data-hex="#F0EEE9" data-q="cloud dancer #f0eee9 pantone atmospheric"><span class="sw" style="background:#F0EEE9"></span><span class="cname">Cloud Dancer</span><span class="ccode">11-4201 TCX</span><span class="chex mono">#F0EEE9</span></button><button class="chip-c" data-hex="#6DA9D2" data-q="alaskan blue #6da9d2 pantone atmospheric"><span class="sw" style="background:#6DA9D2"></span><span class="cname">Alaskan Blue</span><span class="ccode">15-4225 TCX</span><span class="chex mono">#6DA9D2</span></button><button class="chip-c" data-hex="#AAAAC4" data-q="cosmic sky #aaaac4 pantone atmospheric"><span class="sw" style="background:#AAAAC4"></span><span class="cname">Cosmic Sky</span><span class="ccode">15-3909 TCX</span><span class="chex mono">#AAAAC4</span></button><button class="chip-c" data-hex="#A5B2AA" data-q="aqua gray #a5b2aa pantone atmospheric"><span class="sw" style="background:#A5B2AA"></span><span class="cname">Aqua Gray</span><span class="ccode">15-5205 TCX</span><span class="chex mono">#A5B2AA</span></button><button class="chip-c" data-hex="#497AB7" data-q="regatta #497ab7 pantone atmospheric"><span class="sw" style="background:#497AB7"></span><span class="cname">Regatta</span><span class="ccode">18-4039 TCX</span><span class="chex mono">#497AB7</span></button><button class="chip-c" data-hex="#5CC6C3" data-q="rinsing rivulet #5cc6c3 pantone atmospheric"><span class="sw" style="background:#5CC6C3"></span><span class="cname">Rinsing Rivulet</span><span class="ccode">14-4912 TCX</span><span class="chex mono">#5CC6C3</span></button><button class="chip-c" data-hex="#E3CC81" data-q="dusky citron #e3cc81 pantone atmospheric"><span class="sw" style="background:#E3CC81"></span><span class="cname">Dusky Citron</span><span class="ccode">14-0827 TCX</span><span class="chex mono">#E3CC81</span></button></div></section><section class="pal" data-b="PANTONE" data-q="pantone comfort zone 컴포트 존"><div class="phead"><span class="pbrand">PANTONE</span><h3>COMFORT ZONE</h3><span class="psub">컴포트 존</span><span class="pn">8 colors</span><button class="copyall" data-all="#D8C0AD #E38E84 #897569 #E2BEA2 #B5ACAB #AE8C8E #80565B #F0EEE9">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#D8C0AD" data-q="shifting sand #d8c0ad pantone comfort zone"><span class="sw" style="background:#D8C0AD"></span><span class="cname">Shifting Sand</span><span class="ccode">14-1210 TCX</span><span class="chex mono">#D8C0AD</span></button><button class="chip-c" data-hex="#E38E84" data-q="coral haze #e38e84 pantone comfort zone"><span class="sw" style="background:#E38E84"></span><span class="cname">Coral Haze</span><span class="ccode">16-1329 TCX</span><span class="chex mono">#E38E84</span></button><button class="chip-c" data-hex="#897569" data-q="mountain trail #897569 pantone comfort zone"><span class="sw" style="background:#897569"></span><span class="cname">Mountain Trail</span><span class="ccode">17-0807 TCX</span><span class="chex mono">#897569</span></button><button class="chip-c" data-hex="#E2BEA2" data-q="amberlight #e2bea2 pantone comfort zone"><span class="sw" style="background:#E2BEA2"></span><span class="cname">Amberlight</span><span class="ccode">14-1217 TCX</span><span class="chex mono">#E2BEA2</span></button><button class="chip-c" data-hex="#B5ACAB" data-q="ashes of roses #b5acab pantone comfort zone"><span class="sw" style="background:#B5ACAB"></span><span class="cname">Ashes of Roses</span><span class="ccode">15-0703 TCX</span><span class="chex mono">#B5ACAB</span></button><button class="chip-c" data-hex="#AE8C8E" data-q="woodrose #ae8c8e pantone comfort zone"><span class="sw" style="background:#AE8C8E"></span><span class="cname">Woodrose</span><span class="ccode">16-1806 TCX</span><span class="chex mono">#AE8C8E</span></button><button class="chip-c" data-hex="#80565B" data-q="rose brown #80565b pantone comfort zone"><span class="sw" style="background:#80565B"></span><span class="cname">Rose Brown</span><span class="ccode">18-1512 TCX</span><span class="chex mono">#80565B</span></button><button class="chip-c" data-hex="#F0EEE9" data-q="cloud dancer #f0eee9 pantone comfort zone"><span class="sw" style="background:#F0EEE9"></span><span class="cname">Cloud Dancer</span><span class="ccode">11-4201 TCX</span><span class="chex mono">#F0EEE9</span></button></div></section><section class="pal" data-b="PANTONE" data-q="pantone tropic tonalities 트로픽 토널리티"><div class="phead"><span class="pbrand">PANTONE</span><h3>TROPIC TONALITIES</h3><span class="psub">트로픽 토널리티</span><span class="pn">8 colors</span><button class="copyall" data-all="#F0EEE9 #A767A2 #44BBCA #BCCA25 #DFEF87 #FF8D00 #E4455E #FEE715">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#F0EEE9" data-q="cloud dancer #f0eee9 pantone tropic tonalities"><span class="sw" style="background:#F0EEE9"></span><span class="cname">Cloud Dancer</span><span class="ccode">11-4201 TCX</span><span class="chex mono">#F0EEE9</span></button><button class="chip-c" data-hex="#A767A2" data-q="iris orchid #a767a2 pantone tropic tonalities"><span class="sw" style="background:#A767A2"></span><span class="cname">Iris Orchid</span><span class="ccode">17-3323 TCX</span><span class="chex mono">#A767A2</span></button><button class="chip-c" data-hex="#44BBCA" data-q="capri #44bbca pantone tropic tonalities"><span class="sw" style="background:#44BBCA"></span><span class="cname">Capri</span><span class="ccode">15-4722 TCX</span><span class="chex mono">#44BBCA</span></button><button class="chip-c" data-hex="#BCCA25" data-q="kiwi colada #bcca25 pantone tropic tonalities"><span class="sw" style="background:#BCCA25"></span><span class="cname">Kiwi Colada</span><span class="ccode">14-0443 TCX</span><span class="chex mono">#BCCA25</span></button><button class="chip-c" data-hex="#DFEF87" data-q="sunny lime #dfef87 pantone tropic tonalities"><span class="sw" style="background:#DFEF87"></span><span class="cname">Sunny Lime</span><span class="ccode">12-0741 TCX</span><span class="chex mono">#DFEF87</span></button><button class="chip-c" data-hex="#FF8D00" data-q="bright marigold #ff8d00 pantone tropic tonalities"><span class="sw" style="background:#FF8D00"></span><span class="cname">Bright Marigold</span><span class="ccode">15-1164 TCX</span><span class="chex mono">#FF8D00</span></button><button class="chip-c" data-hex="#E4455E" data-q="paradise pink #e4455e pantone tropic tonalities"><span class="sw" style="background:#E4455E"></span><span class="cname">Paradise Pink</span><span class="ccode">17-1755 TCX</span><span class="chex mono">#E4455E</span></button><button class="chip-c" data-hex="#FEE715" data-q="blazing yellow #fee715 pantone tropic tonalities"><span class="sw" style="background:#FEE715"></span><span class="cname">Blazing Yellow</span><span class="ccode">12-0643 TCX</span><span class="chex mono">#FEE715</span></button></div></section><section class="pal" data-b="PANTONE" data-q="pantone light &amp; shadow 라이트 &amp; 섀도"><div class="phead"><span class="pbrand">PANTONE</span><h3>LIGHT &amp; SHADOW</h3><span class="psub">라이트 &amp; 섀도</span><span class="pn">8 colors</span><button class="copyall" data-all="#F0EEE9 #C7E2C8 #7AB6D9 #D5CD94 #A693AC #999393 #756F6B #496275">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#F0EEE9" data-q="cloud dancer #f0eee9 pantone light &amp; shadow"><span class="sw" style="background:#F0EEE9"></span><span class="cname">Cloud Dancer</span><span class="ccode">11-4201 TCX</span><span class="chex mono">#F0EEE9</span></button><button class="chip-c" data-hex="#C7E2C8" data-q="veiled vista #c7e2c8 pantone light &amp; shadow"><span class="sw" style="background:#C7E2C8"></span><span class="cname">Veiled Vista</span><span class="ccode">12-6000 TCX</span><span class="chex mono">#C7E2C8</span></button><button class="chip-c" data-hex="#7AB6D9" data-q="baltic sea #7ab6d9 pantone light &amp; shadow"><span class="sw" style="background:#7AB6D9"></span><span class="cname">Baltic Sea</span><span class="ccode">14-4320 TCX</span><span class="chex mono">#7AB6D9</span></button><button class="chip-c" data-hex="#D5CD94" data-q="golden mist #d5cd94 pantone light &amp; shadow"><span class="sw" style="background:#D5CD94"></span><span class="cname">Golden Mist</span><span class="ccode">13-0624 TCX</span><span class="chex mono">#D5CD94</span></button><button class="chip-c" data-hex="#A693AC" data-q="quiet violet #a693ac pantone light &amp; shadow"><span class="sw" style="background:#A693AC"></span><span class="cname">Quiet Violet</span><span class="ccode">16-3610 TCX</span><span class="chex mono">#A693AC</span></button><button class="chip-c" data-hex="#999393" data-q="cloud cover #999393 pantone light &amp; shadow"><span class="sw" style="background:#999393"></span><span class="cname">Cloud Cover</span><span class="ccode">16-1523 TCX</span><span class="chex mono">#999393</span></button><button class="chip-c" data-hex="#756F6B" data-q="hematite #756f6b pantone light &amp; shadow"><span class="sw" style="background:#756F6B"></span><span class="cname">Hematite</span><span class="ccode">17-5800 TCX</span><span class="chex mono">#756F6B</span></button><button class="chip-c" data-hex="#496275" data-q="blue fusion #496275 pantone light &amp; shadow"><span class="sw" style="background:#496275"></span><span class="cname">Blue Fusion</span><span class="ccode">18-4218 TCX</span><span class="chex mono">#496275</span></button></div></section><section class="pal" data-b="PANTONE" data-q="pantone glamour &amp; gleam 글래머 &amp; 글림"><div class="phead"><span class="pbrand">PANTONE</span><h3>GLAMOUR &amp; GLEAM</h3><span class="psub">글래머 &amp; 글림</span><span class="pn">8 colors</span><button class="copyall" data-all="#2B2C30 #F0EEE9 #9F2436 #96637B #2A5C6A #545439 #948A77 #656665">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#2B2C30" data-q="stretch limo #2b2c30 pantone glamour &amp; gleam"><span class="sw" style="background:#2B2C30"></span><span class="cname">Stretch Limo</span><span class="ccode">19-4005 TCX</span><span class="chex mono">#2B2C30</span></button><button class="chip-c" data-hex="#F0EEE9" data-q="cloud dancer #f0eee9 pantone glamour &amp; gleam"><span class="sw" style="background:#F0EEE9"></span><span class="cname">Cloud Dancer</span><span class="ccode">11-4201 TCX</span><span class="chex mono">#F0EEE9</span></button><button class="chip-c" data-hex="#9F2436" data-q="scarlet smile #9f2436 pantone glamour &amp; gleam"><span class="sw" style="background:#9F2436"></span><span class="cname">Scarlet Smile</span><span class="ccode">19-1558 TCX</span><span class="chex mono">#9F2436</span></button><button class="chip-c" data-hex="#96637B" data-q="bordeaux #96637b pantone glamour &amp; gleam"><span class="sw" style="background:#96637B"></span><span class="cname">Bordeaux</span><span class="ccode">17-1710 TCX</span><span class="chex mono">#96637B</span></button><button class="chip-c" data-hex="#2A5C6A" data-q="dragonfly #2a5c6a pantone glamour &amp; gleam"><span class="sw" style="background:#2A5C6A"></span><span class="cname">Dragonfly</span><span class="ccode">19-4826 TCX</span><span class="chex mono">#2A5C6A</span></button><button class="chip-c" data-hex="#545439" data-q="graphite #545439 pantone glamour &amp; gleam"><span class="sw" style="background:#545439"></span><span class="cname">Graphite</span><span class="ccode">20-0188 TPM</span><span class="chex mono">#545439</span></button><button class="chip-c" data-hex="#948A77" data-q="satin slipper #948a77 pantone glamour &amp; gleam"><span class="sw" style="background:#948A77"></span><span class="cname">Satin Slipper</span><span class="ccode">20-0020 TPM</span><span class="chex mono">#948A77</span></button><button class="chip-c" data-hex="#656665" data-q="micron #656665 pantone glamour &amp; gleam"><span class="sw" style="background:#656665"></span><span class="cname">Micron</span><span class="ccode">20-0007 TPM</span><span class="chex mono">#656665</span></button></div></section><section class="pal" data-b="NCS" data-q="ncs beyond 2026+ · quietude 정적"><div class="phead"><span class="pbrand">NCS</span><h3>BEYOND 2026+ · QUIETUDE</h3><span class="psub">정적</span><span class="pn">6 colors</span><button class="copyall" data-all="#EBE5C3 #E9E5E5 #F8F3E6 #D9BB8A #C3A996 #E6E8EB">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#EBE5C3" data-q=" #ebe5c3 ncs beyond 2026+ · quietude"><span class="sw" style="background:#EBE5C3"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#EBE5C3</span></button><button class="chip-c" data-hex="#E9E5E5" data-q=" #e9e5e5 ncs beyond 2026+ · quietude"><span class="sw" style="background:#E9E5E5"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#E9E5E5</span></button><button class="chip-c" data-hex="#F8F3E6" data-q=" #f8f3e6 ncs beyond 2026+ · quietude"><span class="sw" style="background:#F8F3E6"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#F8F3E6</span></button><button class="chip-c" data-hex="#D9BB8A" data-q=" #d9bb8a ncs beyond 2026+ · quietude"><span class="sw" style="background:#D9BB8A"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#D9BB8A</span></button><button class="chip-c" data-hex="#C3A996" data-q=" #c3a996 ncs beyond 2026+ · quietude"><span class="sw" style="background:#C3A996"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#C3A996</span></button><button class="chip-c" data-hex="#E6E8EB" data-q=" #e6e8eb ncs beyond 2026+ · quietude"><span class="sw" style="background:#E6E8EB"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#E6E8EB</span></button></div></section><section class="pal" data-b="NCS" data-q="ncs beyond 2026+ · homecoming 귀환"><div class="phead"><span class="pbrand">NCS</span><h3>BEYOND 2026+ · HOMECOMING</h3><span class="psub">귀환</span><span class="pn">6 colors</span><button class="copyall" data-all="#C4894C #AF4623 #8A2A27 #8F8636 #C8C161 #DDD5DA">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#C4894C" data-q=" #c4894c ncs beyond 2026+ · homecoming"><span class="sw" style="background:#C4894C"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#C4894C</span></button><button class="chip-c" data-hex="#AF4623" data-q=" #af4623 ncs beyond 2026+ · homecoming"><span class="sw" style="background:#AF4623"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#AF4623</span></button><button class="chip-c" data-hex="#8A2A27" data-q=" #8a2a27 ncs beyond 2026+ · homecoming"><span class="sw" style="background:#8A2A27"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#8A2A27</span></button><button class="chip-c" data-hex="#8F8636" data-q=" #8f8636 ncs beyond 2026+ · homecoming"><span class="sw" style="background:#8F8636"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#8F8636</span></button><button class="chip-c" data-hex="#C8C161" data-q=" #c8c161 ncs beyond 2026+ · homecoming"><span class="sw" style="background:#C8C161"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#C8C161</span></button><button class="chip-c" data-hex="#DDD5DA" data-q=" #ddd5da ncs beyond 2026+ · homecoming"><span class="sw" style="background:#DDD5DA"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#DDD5DA</span></button></div></section><section class="pal" data-b="NCS" data-q="ncs beyond 2026+ · symbiosis 공생"><div class="phead"><span class="pbrand">NCS</span><h3>BEYOND 2026+ · SYMBIOSIS</h3><span class="psub">공생</span><span class="pn">6 colors</span><button class="copyall" data-all="#1B275D #DFA374 #779ACE #F6D1BA #F4EACF #C8D9EC">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#1B275D" data-q=" #1b275d ncs beyond 2026+ · symbiosis"><span class="sw" style="background:#1B275D"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#1B275D</span></button><button class="chip-c" data-hex="#DFA374" data-q=" #dfa374 ncs beyond 2026+ · symbiosis"><span class="sw" style="background:#DFA374"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#DFA374</span></button><button class="chip-c" data-hex="#779ACE" data-q=" #779ace ncs beyond 2026+ · symbiosis"><span class="sw" style="background:#779ACE"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#779ACE</span></button><button class="chip-c" data-hex="#F6D1BA" data-q=" #f6d1ba ncs beyond 2026+ · symbiosis"><span class="sw" style="background:#F6D1BA"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#F6D1BA</span></button><button class="chip-c" data-hex="#F4EACF" data-q=" #f4eacf ncs beyond 2026+ · symbiosis"><span class="sw" style="background:#F4EACF"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#F4EACF</span></button><button class="chip-c" data-hex="#C8D9EC" data-q=" #c8d9ec ncs beyond 2026+ · symbiosis"><span class="sw" style="background:#C8D9EC"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#C8D9EC</span></button></div></section><section class="pal" data-b="NCS" data-q="ncs beyond 2026+ · renegade 변절자"><div class="phead"><span class="pbrand">NCS</span><h3>BEYOND 2026+ · RENEGADE</h3><span class="psub">변절자</span><span class="pn">6 colors</span><button class="copyall" data-all="#ED3837 #7D033B #91756B #EAE207 #F27333 #A4B1EB">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#ED3837" data-q=" #ed3837 ncs beyond 2026+ · renegade"><span class="sw" style="background:#ED3837"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#ED3837</span></button><button class="chip-c" data-hex="#7D033B" data-q=" #7d033b ncs beyond 2026+ · renegade"><span class="sw" style="background:#7D033B"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#7D033B</span></button><button class="chip-c" data-hex="#91756B" data-q=" #91756b ncs beyond 2026+ · renegade"><span class="sw" style="background:#91756B"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#91756B</span></button><button class="chip-c" data-hex="#EAE207" data-q=" #eae207 ncs beyond 2026+ · renegade"><span class="sw" style="background:#EAE207"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#EAE207</span></button><button class="chip-c" data-hex="#F27333" data-q=" #f27333 ncs beyond 2026+ · renegade"><span class="sw" style="background:#F27333"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#F27333</span></button><button class="chip-c" data-hex="#A4B1EB" data-q=" #a4b1eb ncs beyond 2026+ · renegade"><span class="sw" style="background:#A4B1EB"></span><span class="cname">&nbsp;</span><span class="ccode">&nbsp;</span><span class="chex mono">#A4B1EB</span></button></div></section><section class="pal" data-b="COLORO" data-q="coloro key colors s/s 26 2026 봄·여름 키 컬러"><div class="phead"><span class="pbrand">COLORO</span><h3>KEY COLORS S/S 26</h3><span class="psub">2026 봄·여름 키 컬러</span><span class="pn">5 colors</span><button class="copyall" data-all="#B5C8D5 #D966CD #306262 #D1A621 #96D8B8">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#B5C8D5" data-q="blue aura #b5c8d5 coloro key colors s/s 26"><span class="sw" style="background:#B5C8D5"></span><span class="cname">Blue Aura</span><span class="ccode">&nbsp;</span><span class="chex mono">#B5C8D5</span></button><button class="chip-c" data-hex="#D966CD" data-q="electric fuschia #d966cd coloro key colors s/s 26"><span class="sw" style="background:#D966CD"></span><span class="cname">Electric Fuschia</span><span class="ccode">&nbsp;</span><span class="chex mono">#D966CD</span></button><button class="chip-c" data-hex="#306262" data-q="transformative teal #306262 coloro key colors s/s 26"><span class="sw" style="background:#306262"></span><span class="cname">Transformative Teal</span><span class="ccode">&nbsp;</span><span class="chex mono">#306262</span></button><button class="chip-c" data-hex="#D1A621" data-q="amber haze #d1a621 coloro key colors s/s 26"><span class="sw" style="background:#D1A621"></span><span class="cname">Amber Haze</span><span class="ccode">&nbsp;</span><span class="chex mono">#D1A621</span></button><button class="chip-c" data-hex="#96D8B8" data-q="jelly mint #96d8b8 coloro key colors s/s 26"><span class="sw" style="background:#96D8B8"></span><span class="cname">Jelly Mint</span><span class="ccode">&nbsp;</span><span class="chex mono">#96D8B8</span></button></div></section><section class="pal" data-b="COLORO" data-q="coloro key colors a/w 26 2026 가을·겨울 키 컬러"><div class="phead"><span class="pbrand">COLORO</span><h3>KEY COLORS A/W 26</h3><span class="psub">2026 가을·겨울 키 컬러</span><span class="pn">5 colors</span><button class="copyall" data-all="#68448C #F1E0BD #306262 #685154 #C6DD64">팔레트 복사</button></div><div class="chips"><button class="chip-c" data-hex="#68448C" data-q="fresh purple #68448c coloro key colors a/w 26"><span class="sw" style="background:#68448C"></span><span class="cname">Fresh Purple</span><span class="ccode">&nbsp;</span><span class="chex mono">#68448C</span></button><button class="chip-c" data-hex="#F1E0BD" data-q="wax paper #f1e0bd coloro key colors a/w 26"><span class="sw" style="background:#F1E0BD"></span><span class="cname">Wax Paper</span><span class="ccode">&nbsp;</span><span class="chex mono">#F1E0BD</span></button><button class="chip-c" data-hex="#306262" data-q="transformative teal #306262 coloro key colors a/w 26"><span class="sw" style="background:#306262"></span><span class="cname">Transformative Teal</span><span class="ccode">&nbsp;</span><span class="chex mono">#306262</span></button><button class="chip-c" data-hex="#685154" data-q="cocoa powder #685154 coloro key colors a/w 26"><span class="sw" style="background:#685154"></span><span class="cname">Cocoa Powder</span><span class="ccode">&nbsp;</span><span class="chex mono">#685154</span></button><button class="chip-c" data-hex="#C6DD64" data-q="green glow #c6dd64 coloro key colors a/w 26"><span class="sw" style="background:#C6DD64"></span><span class="cname">Green Glow</span><span class="ccode">&nbsp;</span><span class="chex mono">#C6DD64</span></button></div></section></main>
+<div class="notice">
+<h2>이용 조건 · Terms of Use</h2>
+<p>본 자료는 경희대학교 주거환경학과 「디자인파운데이션 II」 2026-2학기 수업을 위해 제작된 강의용 자료입니다. 수강생 본인의 학습 목적으로만 열람·사용할 수 있습니다.</p>
+<p>수업 목적을 벗어난 복제·배포·전송·재게시(SNS·블로그·커뮤니티 업로드, 클라우드 링크 공유 포함)와 제3자 제공, 상업적 이용을 금합니다. 무단 이용 시 저작권법에 따라 민사상 손해배상 및 형사상 책임이 발생할 수 있습니다.</p>
+<p>컬러명과 HEX 값의 권리는 Pantone · NCS · Coloro 등 각 기관에 있으며, 본 자료는 수업을 위한 정리·편집물입니다. 선별·구성·번역 체계에 대한 권리는 김희정에게 있습니다.</p>
+<p>출처 — Pantone Connect · NCS Colour · Coloro Workspace</p>
+<p class="cright">© 2026 김희정 — All rights reserved.</p>
+</div>
+<div class="foot"><span>2026 Color Trend Palette Index · 디자인파운데이션 II · 2026</span></div>
+</div>
+<div id="toast"></div>
+<script>
+var $ = function(s){ return document.querySelector(s) };
+var pals = [].slice.call(document.querySelectorAll('.pal'));
+var chips = [].slice.call(document.querySelectorAll('.chip-c'));
+var state = { q:'', b:'' };
+
+function toast(m){
+  var t = $('#toast'); t.textContent = m; t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('on') }, 1400);
+}
+function legacy(txt, ok){
+  var a = document.createElement('textarea');
+  a.value = txt; a.style.position = 'fixed'; a.style.opacity = '0';
+  document.body.appendChild(a); a.select();
+  try { document.execCommand('copy'); ok() } catch(e){ toast('복사에 실패했습니다') }
+  document.body.removeChild(a);
+}
+function copy(txt, msg){
+  var ok = function(){ toast(msg) };
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(txt).then(ok, function(){ legacy(txt, ok) });
+  else legacy(txt, ok);
+}
+
+function apply(){
+  var q = state.q.trim().toLowerCase(), words = q ? q.split(/\s+/) : [], n = 0;
+  pals.forEach(function(p){
+    var brandOk = !state.b || p.dataset.b === state.b;
+    var shown = 0;
+    p.querySelectorAll('.chip-c').forEach(function(c){
+      var hit = brandOk && (!words.length ||
+        words.every(function(w){ return c.dataset.q.indexOf(w) >= 0 || p.dataset.q.indexOf(w) >= 0 }));
+      c.classList.toggle('hide', !hit);
+      if (hit) shown++;
+    });
+    p.classList.toggle('hide', shown === 0);
+    n += shown;
+  });
+  document.querySelectorAll('.hero').forEach(function(h){
+    h.style.display = (!state.b && !words.length) ? '' : 'none';
+  });
+  $('#count').textContent = n + ' / ' + chips.length + ' colors';
+  var em = $('#emptyMsg');
+  if (!n && !em) {
+    em = document.createElement('p');
+    em.id = 'emptyMsg'; em.className = 'empty';
+    em.textContent = '조건에 맞는 색상이 없습니다.';
+    $('#list').appendChild(em);
+  } else if (n && em) em.remove();
+}
+
+$('#q').addEventListener('input', function(e){
+  clearTimeout(window._t); var v = e.target.value;
+  window._t = setTimeout(function(){ state.q = v; apply() }, 120);
+});
+document.querySelectorAll('[data-fb]').forEach(function(b){
+  b.addEventListener('click', function(){
+    state.b = b.dataset.fb;
+    document.querySelectorAll('[data-fb]').forEach(function(x){ x.classList.toggle('on', x === b) });
+    apply();
+  });
+});
+
+document.addEventListener('click', function(ev){
+  var all = ev.target.closest('[data-all]');
+  if (all) {
+    copy(all.dataset.all, '팔레트 ' + all.dataset.all.split(' ').length + '색 복사됨');
+    return;
+  }
+  var c = ev.target.closest('[data-hex]');
+  if (c) {
+    copy(c.dataset.hex, c.dataset.hex + ' 복사됨');
+    c.classList.add('copied');
+    setTimeout(function(){ c.classList.remove('copied') }, 800);
+  }
+});
+
+$('#ground').addEventListener('click', function(){
+  var dark = document.body.dataset.g === 'dark';
+  document.body.dataset.g = dark ? '' : 'dark';
+  this.textContent = dark ? '배경 어둡게' : '배경 밝게';
+  try { localStorage.setItem('ct_ground', dark ? '' : 'dark') } catch(e){}
+});
+try {
+  if (localStorage.getItem('ct_ground') === 'dark') {
+    document.body.dataset.g = 'dark';
+    $('#ground').textContent = '배경 밝게';
+  }
+} catch(e){}
+
+document.addEventListener('keydown', function(e){
+  if (e.key === '/' && document.activeElement !== $('#q')) { e.preventDefault(); $('#q').focus() }
+});
+
+apply();
+
+</script>
+
+</body></html>
